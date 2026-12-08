@@ -8,10 +8,15 @@ import zero.Key;
 
 public class Main extends GameApp {
     private Player player;
+    private final int playerSpeed = 5;
+    private final double playerGlide = 0.9;
+    private double horizontalSpeed = 0;
+    private double verticalSpeed = 0;
 
     @Override public void settings(){ 
         padding(20);
         size(640, 480);
+        title("It's Time for Breakfast");
     }
 
     @Override public void setup()
@@ -21,8 +26,20 @@ public class Main extends GameApp {
 
     @Override public void update(double seconds)
     {
-        int positionX = 0;
-        int positionY = 0;
+        double positionX = 0;
+        double positionY = 0;
+
+        if (keyDown(Key.RIGHT)) {horizontalSpeed = playerSpeed;}
+        if (keyDown(Key.LEFT)) {horizontalSpeed = -1 * playerSpeed;}
+
+        if (keyDown(Key.UP)) {verticalSpeed = -1 * playerSpeed;}
+        if (keyDown(Key.DOWN)) {verticalSpeed = playerSpeed;}
+
+        horizontalSpeed = horizontalSpeed * playerGlide;
+        verticalSpeed = verticalSpeed * playerGlide;
+        positionX = horizontalSpeed * playerGlide;
+        positionY = verticalSpeed * playerGlide;
+
         player.update(positionX, positionY, seconds, width(), height());
     }
 
