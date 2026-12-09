@@ -11,7 +11,7 @@ public class Player {
         this.x = x;
         this.y = y;
     }
-
+    //update controls the player's movements
     public void update(double horizontal, double vertical, double seconds, double canvasWidth, double canvasHeight) {
         x += horizontal * speed * seconds;
         y += vertical * speed * seconds;

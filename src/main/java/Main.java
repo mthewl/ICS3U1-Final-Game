@@ -8,7 +8,7 @@ import zero.Key;
 
 public class Main extends GameApp {
     private Player player;
-    private final int playerSpeed = 5;
+    private final int playerSpeed = 7;
     private final double playerGlide = 0.9;
     private double horizontalSpeed = 0;
     private double verticalSpeed = 0;
@@ -21,6 +21,13 @@ public class Main extends GameApp {
 
     @Override public void setup()
     {
+        var resetButton = new Button("RESET");
+        resetButton.onClick(() -> restart());
+        controls(new Row(12, resetButton));
+        restart();
+    }
+
+    public void restart(){
         player = new Player(50, 40);
     }
 
