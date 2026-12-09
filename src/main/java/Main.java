@@ -13,6 +13,11 @@ public class Main extends GameApp {
     private double horizontalSpeed = 0;
     private double verticalSpeed = 0;
 
+    private Label nextDish;
+
+    private int[] breakfastToCook = new int[7];
+    private int breakfastItemId = 0;
+
     @Override public void settings(){ 
         padding(20);
         size(640, 480);
@@ -24,11 +29,17 @@ public class Main extends GameApp {
         var resetButton = new Button("RESET");
         resetButton.onClick(() -> restart());
         controls(new Row(12, resetButton));
+        nextDish = new Label("");
         restart();
     }
 
     public void restart(){
         player = new Player(50, 40);
+        for (int i = 0; i < breakfastToCook.length; i++)
+        {
+            breakfastToCook[i] = (int)(Math.random() * 4) + 1;
+        }
+        showGame();
     }
 
     @Override public void update(double seconds)
@@ -52,8 +63,23 @@ public class Main extends GameApp {
 
     @Override public void draw()
     {
+        String dishName = "";
         background(Color.rgb(0, 0, 0));
         player.drawPlayer(this);
+        
+        textSize(18);
+        fill(Color.rgb(255, 255, 255));
+
+        if (breakfastToCook[breakfastItemId] == 1){
+            dishName = "Bacon";
+        } else if (breakfastToCook[breakfastItemId] == 2){
+            dishName = "Eggs";
+        } else if (breakfastToCook[breakfastItemId] == 3){
+            dishName = "Pancakes";
+        } else if (breakfastToCook[breakfastItemId] == 4){
+            dishName = "Waffles";
+        }
+        text("Next Dish to Make: " + dishName, 20, 30);
     }
 
     public static void main(String[] args) { launch(args); }
