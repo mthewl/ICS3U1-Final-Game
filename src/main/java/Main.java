@@ -8,6 +8,7 @@ import zero.Key;
 
 public class Main extends GameApp {
     private Player player;
+    private Table table;
     private final int playerSpeed = 7;
     private final double playerGlide = 0.9;
     private double horizontalSpeed = 0;
@@ -35,6 +36,7 @@ public class Main extends GameApp {
 
     public void restart(){
         player = new Player(50, 40);
+        table = new Table(450, 160, 100, 200);
         for (int i = 0; i < breakfastToCook.length; i++)
         {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
@@ -65,7 +67,16 @@ public class Main extends GameApp {
     {
         String dishName = "";
         background(Color.rgb(0, 0, 0));
+
+        if (player.getPosition()[1] > 160) {
+            table.drawTable(this);
+        }
+
         player.drawPlayer(this);
+
+        if (player.getPosition()[1] < 160 + table.getHeight()) {
+            table.drawTable(this);
+        }
         
         textSize(18);
         fill(Color.rgb(255, 255, 255));
@@ -80,6 +91,8 @@ public class Main extends GameApp {
             dishName = "Waffles";
         }
         text("Next Dish to Make: " + dishName, 20, 30);
+
+        
     }
 
     public static void main(String[] args) { launch(args); }

@@ -11,10 +11,40 @@ public class Player {
         this.x = x;
         this.y = y;
     }
+
+    public double[] getPosition() {
+        double[] positions = new double[2];
+        positions[0] = x;
+        positions[1] = y;
+        return positions;
+    }
+
+    public void collisionRect(double leftX, double rightX, double topY, double bottomY, double lastX, double lastY) {
+        if ((x + size > leftX) && (x < rightX) && (y + size > topY) && (y < bottomY)) {
+            x = lastX;
+        }
+
+        if ((x + size > leftX) && (x < rightX) && (y + size > topY) && (y < bottomY)) {
+            y = lastY;
+        }
+    }
+
     //update controls the player's movements
     public void update(double horizontal, double vertical, double seconds, double canvasWidth, double canvasHeight) {
+        double lastX = x;
+        double lastY = y;
+        
+        
         x += horizontal * speed * seconds;
+        collisionRect(450, 550, 160, 360, lastX, lastY);
+        
+        lastX = x;
+        lastY = y;
+
         y += vertical * speed * seconds;
+        collisionRect(450, 550, 160, 360, lastX, lastY);
+
+
         x = Math.max(0, Math.min(x, canvasWidth - size));
         y = Math.max(0, Math.min(y, canvasHeight - size));
     }
