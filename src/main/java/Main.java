@@ -66,6 +66,7 @@ public class Main extends GameApp {
     @Override public void draw()
     {
         String dishName = "";
+        String ingredients = "";
         background(Color.rgb(0, 0, 0));
 
         if (player.getPosition()[1] > 160) {
@@ -91,7 +92,17 @@ public class Main extends GameApp {
             dishName = "Waffles";
         }
         text("Next Dish to Make: " + dishName, 20, 30);
-
+        textSize(15);
+        if (breakfastToCook[breakfastItemId] == 1){
+            ingredients = "Raw Bacon, Cooking Oil\nInstructions: Cook in Pan";
+        } else if (breakfastToCook[breakfastItemId] == 2){
+            ingredients = "Raw Eggs, Butter\nInstructions: Cook in Pan";
+        } else if (breakfastToCook[breakfastItemId] == 3){
+            ingredients = "Pancake Mix, Cooking Oil\nInstructions: Cook in Pan";
+        } else if (breakfastToCook[breakfastItemId] == 4){
+            ingredients = "Frozen Waffles\nInstructions: Toast in Toaster";
+        }
+        text("Ingredients: " + ingredients, 20, 50);
         
     }
 
