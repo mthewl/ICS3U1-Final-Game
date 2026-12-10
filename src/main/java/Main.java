@@ -21,7 +21,7 @@ public class Main extends GameApp {
     private String[] inventory = {"",""}; 
     private int itemCount = 0;
 
-    private Ingredients eggs;
+    private Ingredients[] items;
 
     @Override public void settings(){ 
         padding(20);
@@ -41,9 +41,9 @@ public class Main extends GameApp {
     public void restart(){
         player = new Player(50, 40);
         table = new Table(450, 160, 100, 200);
-
-        eggs = new Ingredients(80.0, 100.0, "Eggs");
-
+        items = new Ingredients[] {
+            new Ingredients(80, 100, "Eggs")
+        };
         for (int i = 0; i < breakfastToCook.length; i++)
         {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
@@ -69,8 +69,9 @@ public class Main extends GameApp {
 
         player.update(positionX, positionY, seconds, width(), height());
         if (itemCount < 2){
-            if ((eggs.touches(player)) && (keyPressed(Key.SPACE))){
-                inventory[itemCount] = eggs.getType();
+            for (Ingredients i: items)
+            if ((i.touches(player)) && (keyPressed(Key.SPACE))){
+                inventory[itemCount] = i.getType();
                 itemCount++;
             }
         }
@@ -92,8 +93,10 @@ public class Main extends GameApp {
             table.drawTable(this);
         }
 
-        eggs.drawIngredient(this);
-        
+        for (Ingredients i: items){
+            i.drawIngredient(this);
+        }
+          
         textSize(18);
         fill(Color.rgb(255, 255, 255));
 
