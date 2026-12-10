@@ -1,5 +1,6 @@
 import zero.Color;
 import zero.GameApp;
+import zero.Key;
 
 public class Ingredients {
     private double x;
@@ -10,6 +11,14 @@ public class Ingredients {
         this.x = x;
         this.y = y;
         this.type = type;
+    }
+
+    public boolean touches(Player player){
+        return (player.touches(x, y, 20));
+    }
+
+    public String getType(){
+        return type;
     }
 
     public void drawIngredient(GameApp app){

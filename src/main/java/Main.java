@@ -18,6 +18,8 @@ public class Main extends GameApp {
 
     private int[] breakfastToCook = new int[7];
     private int breakfastItemId = 0;
+    private String[] inventory = {"",""}; 
+    private int itemCount = 0;
 
     private Ingredients eggs;
 
@@ -66,6 +68,12 @@ public class Main extends GameApp {
         positionY = verticalSpeed * playerGlide;
 
         player.update(positionX, positionY, seconds, width(), height());
+        if (itemCount < 2){
+            if ((eggs.touches(player)) && (keyPressed(Key.SPACE))){
+                inventory[itemCount] = eggs.getType();
+                itemCount++;
+            }
+        }
     }
 
     @Override public void draw()
@@ -110,7 +118,11 @@ public class Main extends GameApp {
             ingredients = "Frozen Waffles\nInstructions: Toast in Toaster";
         }
         text("Ingredients: " + ingredients, 20, 50);
-        
+        if (inventory[1].equals("")){
+            text("Inventory " + itemCount + "/2 : " + inventory[0], 20, 460);
+        } else {
+            text("Inventory " + itemCount + "/2 : " + inventory[0] + ", " + inventory[1], 20, 460);
+        }
     }
 
     public static void main(String[] args) { launch(args); }

@@ -48,6 +48,10 @@ public class Player {
         x = Math.max(0, Math.min(x, canvasWidth - size));
         y = Math.max(0, Math.min(y, canvasHeight - size));
     }
+    
+    public boolean touches(double otherX, double otherY, double otherSize){
+        return x + size >= otherX && x <= otherX + otherSize && y + size >= otherY && y <= otherY + otherSize;
+    }
 
     public void drawPlayer(GameApp app){
         app.fill(Color.rgb(93, 175, 68));
