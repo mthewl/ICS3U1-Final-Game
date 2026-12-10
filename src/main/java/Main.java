@@ -42,7 +42,12 @@ public class Main extends GameApp {
         player = new Player(50, 40);
         table = new Table(450, 160, 100, 200);
         items = new Ingredients[] {
-            new Ingredients(80, 100, "Eggs")
+            new Ingredients(50, 135, "Raw Eggs"),
+            new Ingredients(180, 135, "Raw Bacon"),
+            new Ingredients(260, 135, "Frozen Waffles"),
+            new Ingredients(300, 195, "Pancake Mix"),
+            new Ingredients(300, 255, "Cooking Oil"),
+            new Ingredients(300, 325, "Butter"),
         };
         for (int i = 0; i < breakfastToCook.length; i++)
         {
