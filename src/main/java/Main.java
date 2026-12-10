@@ -19,6 +19,8 @@ public class Main extends GameApp {
     private int[] breakfastToCook = new int[7];
     private int breakfastItemId = 0;
 
+    private Ingredients eggs;
+
     @Override public void settings(){ 
         padding(20);
         size(640, 480);
@@ -37,6 +39,9 @@ public class Main extends GameApp {
     public void restart(){
         player = new Player(50, 40);
         table = new Table(450, 160, 100, 200);
+
+        eggs = new Ingredients(80.0, 100.0, "Eggs");
+
         for (int i = 0; i < breakfastToCook.length; i++)
         {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
@@ -78,6 +83,8 @@ public class Main extends GameApp {
         if (player.getPosition()[1] < 160 + table.getHeight()) {
             table.drawTable(this);
         }
+
+        eggs.drawIngredient(this);
         
         textSize(18);
         fill(Color.rgb(255, 255, 255));
