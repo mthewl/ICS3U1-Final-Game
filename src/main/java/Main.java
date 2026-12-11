@@ -27,6 +27,8 @@ public class Main extends GameApp {
     private Plates[] plates;
     private Trashcan trash;
 
+    private String dishName = "";
+
     @Override public void settings(){ 
         padding(20);
         size(640, 480);
@@ -118,9 +120,10 @@ public class Main extends GameApp {
         }
 
         if (!(currentDish.equals(""))){
-            for (Plates i: plates)
-            if ((i.touches(player)) && (keyPressed(Key.SPACE)) && !(i.getOccupied())){
-                i.setOccupied(true);
+            for (Plates i: plates){
+                if ((i.touches(player)) && (keyPressed(Key.SPACE)) && !(i.getOccupied()) && (currentDish.equals(dishName))){
+                    i.setOccupied(true);
+                }
             }
         }
     }
@@ -143,7 +146,6 @@ public class Main extends GameApp {
 
     @Override public void draw()
     {
-        String dishName = "";
         String ingredients = "";
         background(Color.rgb(0, 0, 0));
 
