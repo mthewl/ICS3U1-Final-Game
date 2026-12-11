@@ -20,6 +20,7 @@ public class Main extends GameApp {
     private int breakfastItemId = 0;
     private String[] inventory = {"",""}; 
     private int itemCount = 0;
+    private String currentDish = "";
 
     private Ingredients[] items;
     private Cookers[] cooks;
@@ -80,7 +81,7 @@ public class Main extends GameApp {
         positionY = verticalSpeed * playerGlide;
 
         player.update(positionX, positionY, seconds, width(), height());
-        if (itemCount < 2){
+        if ((itemCount < 2) && (currentDish.equals(""))){
             for (Ingredients i: items)
             if ((i.touches(player)) && (keyPressed(Key.SPACE))){
                 inventory[itemCount] = i.getType();
@@ -88,10 +89,45 @@ public class Main extends GameApp {
             }
         }
         if (trash.touches(player) && keyPressed(Key.SPACE)){
-            itemCount = 0;
-            inventory[0] = "";
-            inventory[1] = "";
+            resetInventory();
+            currentDish = "";
         }
+        if (cooks[0].touches(player) && keyPressed(Key.SPACE)){//pan
+            if (hasItem(inventory, "Raw Bacon") && hasItem(inventory, "Cooking Oil")){
+                resetInventory();
+                currentDish = "Bacon";
+            }
+            if (hasItem(inventory, "Raw Eggs") && hasItem(inventory, "Butter")){
+                resetInventory();
+                currentDish = "Eggs";
+            }
+            if (hasItem(inventory, "Pancake Mix") && hasItem(inventory, "Cooking Oil")){
+                resetInventory();
+                currentDish = "Pancakes";
+            }
+        }
+        if (cooks[1].touches(player) && keyPressed(Key.SPACE)){//toaster
+            if (inventory[0].equals("Frozen Waffles") && inventory[1].equals("")){
+                resetInventory();
+                currentDish = "Waffles";
+            }
+        }
+    }
+
+    public void resetInventory(){
+        inventory[0] = "";
+        inventory[1] = "";
+        itemCount = 0;
+    }
+
+    public boolean hasItem(String[] itemList, String check){
+        for (int i = 0; i < itemList.length; i++) {
+            if (itemList[i].equals(check))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override public void draw()
@@ -149,6 +185,7 @@ public class Main extends GameApp {
         } else {
             text("Inventory " + itemCount + "/2 : " + inventory[0] + ", " + inventory[1], 20, 460);
         }
+         text("Current Dish: " + currentDish, 20, 475);
     }
 
     public static void main(String[] args) { launch(args); }
