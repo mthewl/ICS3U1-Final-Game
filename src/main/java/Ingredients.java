@@ -1,6 +1,5 @@
 import zero.Color;
 import zero.GameApp;
-import zero.Key;
 
 public class Ingredients {
     private double x;

@@ -22,6 +22,7 @@ public class Main extends GameApp {
     private int itemCount = 0;
 
     private Ingredients[] items;
+    private Cookers[] cooks;
     private Trashcan trash;
 
     @Override public void settings(){ 
@@ -43,18 +44,22 @@ public class Main extends GameApp {
         player = new Player(50, 40);
         table = new Table(450, 160, 100, 200);
         items = new Ingredients[] {
-            new Ingredients(50, 135, "Raw Eggs"),
+            new Ingredients(70, 135, "Raw Eggs"),
             new Ingredients(180, 135, "Raw Bacon"),
             new Ingredients(260, 135, "Frozen Waffles"),
             new Ingredients(300, 195, "Pancake Mix"),
             new Ingredients(300, 255, "Cooking Oil"),
             new Ingredients(300, 325, "Butter"),
         };
+        cooks = new Cookers[] {
+            new Cookers(30, 180, "Pan"),
+            new Cookers(30, 250, "Toaster")
+        };
         for (int i = 0; i < breakfastToCook.length; i++)
         {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
-        trash = new Trashcan(20, 220);
+        trash = new Trashcan(30, 320);
         showGame();
     }
 
@@ -107,6 +112,10 @@ public class Main extends GameApp {
 
         for (Ingredients i: items){
             i.drawIngredient(this);
+        }
+
+        for (Cookers i: cooks){
+            i.drawCook(this);
         }
 
         trash.drawTrash(this);
