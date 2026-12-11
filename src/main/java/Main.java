@@ -22,6 +22,7 @@ public class Main extends GameApp {
     private int itemCount = 0;
 
     private Ingredients[] items;
+    private Trashcan trash;
 
     @Override public void settings(){ 
         padding(20);
@@ -53,6 +54,7 @@ public class Main extends GameApp {
         {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
+        trash = new Trashcan(20, 220);
         showGame();
     }
 
@@ -80,6 +82,11 @@ public class Main extends GameApp {
                 itemCount++;
             }
         }
+        if (trash.touches(player) && keyPressed(Key.SPACE)){
+            itemCount = 0;
+            inventory[0] = "";
+            inventory[1] = "";
+        }
     }
 
     @Override public void draw()
@@ -101,6 +108,8 @@ public class Main extends GameApp {
         for (Ingredients i: items){
             i.drawIngredient(this);
         }
+
+        trash.drawTrash(this);
           
         textSize(18);
         fill(Color.rgb(255, 255, 255));
