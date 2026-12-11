@@ -4,6 +4,7 @@ import zero.GameApp;
 public class Plates {
     private double x;
     private double y;
+    private boolean isOccupied = false;
 
     public Plates(double x, double y){
         this.x = x;
@@ -14,8 +15,20 @@ public class Plates {
         return (player.touches(x - 10, y - 10, 40));
     }
 
+    public void setOccupied(boolean occupied) {
+        isOccupied = occupied;
+    }
+
+    public boolean getOccupied(){
+        return isOccupied;
+    }
+
     public void drawPlates(GameApp app){
-        app.fill(Color.rgb(255, 255, 255));
+        if (isOccupied){
+            app.fill(Color.rgb(158, 139, 139));
+        } else {
+            app.fill(Color.rgb(255, 255, 255));
+        }
         app.rect(x, y, 20, 20);
     }
 }

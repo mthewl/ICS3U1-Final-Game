@@ -116,6 +116,13 @@ public class Main extends GameApp {
                 currentDish = "Waffles";
             }
         }
+
+        if (!(currentDish.equals(""))){
+            for (Plates i: plates)
+            if ((i.touches(player)) && (keyPressed(Key.SPACE)) && !(i.getOccupied())){
+                i.setOccupied(true);
+            }
+        }
     }
 
     public void resetInventory(){
