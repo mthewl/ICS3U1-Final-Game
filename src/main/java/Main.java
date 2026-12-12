@@ -60,7 +60,12 @@ public class Main extends GameApp {
             new Cookers(30, 250, "Toaster")
         };
         plates = new Plates[] {
-            new Plates(450, 160)
+            new Plates(450, 180),
+            new Plates(450, 250),
+            new Plates(450, 320),
+            new Plates(530, 180),
+            new Plates(530, 250),
+            new Plates(530, 320)
         };
         for (int i = 0; i < breakfastToCook.length; i++)
         {
@@ -123,6 +128,8 @@ public class Main extends GameApp {
             for (Plates i: plates){
                 if ((i.touches(player)) && (keyPressed(Key.SPACE)) && !(i.getOccupied()) && (currentDish.equals(dishName))){
                     i.setOccupied(true);
+                    currentDish = "";
+                    breakfastItemId++;
                 }
             }
         }
