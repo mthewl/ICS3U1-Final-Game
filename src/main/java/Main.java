@@ -5,6 +5,7 @@ import zero.ui.Button;
 import zero.ui.Label;
 import zero.ui.Row;
 import zero.Key;
+import zero.ImageRegion;
 
 public class Main extends GameApp {
     private Player player;
@@ -21,6 +22,7 @@ public class Main extends GameApp {
     private String[] inventory = {"",""}; 
     private int itemCount = 0;
     private String currentDish = "";
+    private int dishesCooked = 0;
 
     private Ingredients[] items;
     private Cookers[] cooks;
@@ -28,6 +30,8 @@ public class Main extends GameApp {
     private Trashcan trash;
 
     private String dishName = "";
+
+    private ImageRegion panImage;
 
     @Override public void settings(){ 
         padding(20);
@@ -48,16 +52,16 @@ public class Main extends GameApp {
         player = new Player(50, 40);
         table = new Table(450, 160, 100, 200);
         items = new Ingredients[] {
-            new Ingredients(70, 135, "Raw Eggs"),
-            new Ingredients(180, 135, "Raw Bacon"),
-            new Ingredients(260, 135, "Frozen Waffles"),
-            new Ingredients(300, 195, "Pancake Mix"),
-            new Ingredients(300, 255, "Cooking Oil"),
-            new Ingredients(300, 325, "Butter"),
+            new Ingredients(110, 135, "Raw Eggs"),
+            new Ingredients(190, 135, "Raw Bacon"),
+            new Ingredients(270, 135, "Frozen Waffles"),
+            new Ingredients(320, 195, "Pancake Mix"),
+            new Ingredients(320, 255, "Cooking Oil"),
+            new Ingredients(320, 325, "Butter"),
         };
         cooks = new Cookers[] {
-            new Cookers(30, 180, "Pan"),
-            new Cookers(30, 250, "Toaster")
+            new Cookers(70, 180, "Pan"),
+            new Cookers(70, 250, "Toaster")
         };
         plates = new Plates[] {
             new Plates(450, 180),
@@ -72,6 +76,10 @@ public class Main extends GameApp {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
         trash = new Trashcan(30, 320);
+
+        var panSprite = loadImage("/pan.png");
+        panImage = imageRegion(panSprite, 0, 0, 60, 60);
+
         showGame();
     }
 
@@ -130,6 +138,7 @@ public class Main extends GameApp {
                     i.setOccupied(true);
                     currentDish = "";
                     breakfastItemId++;
+                    dishesCooked++;
                 }
             }
         }
@@ -177,6 +186,8 @@ public class Main extends GameApp {
         for (Plates i: plates){
             i.drawPlates(this);
         }
+
+        image(panImage, 10, 160);
 
         trash.drawTrash(this);
           
