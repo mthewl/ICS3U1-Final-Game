@@ -1,12 +1,17 @@
 import zero.Color;
 import zero.GameApp;
+import zero.ImageRegion;
 
 public class Ingredients {
     private double x;
     private double y;
     private String type;
 
-    public Ingredients(double x, double y, String type){
+    private ImageRegion image;
+
+    public Ingredients(double x, double y, String type, GameApp app){
+        var ingredientsSprite = app.loadImage("/toaster.png");
+        image = app.imageRegion(ingredientsSprite, 0, 0, 60, 60);
         this.x = x;
         this.y = y;
         this.type = type;
@@ -23,5 +28,6 @@ public class Ingredients {
     public void drawIngredient(GameApp app){
         app.fill(Color.rgb(255, 0, 0));
         app.rect(x, y, 20, 20);
+        app.image(image, x, y);
     }
 }

@@ -5,7 +5,6 @@ import zero.ui.Button;
 import zero.ui.Label;
 import zero.ui.Row;
 import zero.Key;
-import zero.ImageRegion;
 
 public class Main extends GameApp {
     private Player player;
@@ -31,8 +30,6 @@ public class Main extends GameApp {
 
     private String dishName = "";
 
-    private ImageRegion panImage;
-
     @Override public void settings(){ 
         padding(20);
         size(640, 480);
@@ -52,16 +49,16 @@ public class Main extends GameApp {
         player = new Player(50, 40);
         table = new Table(450, 160, 100, 200);
         items = new Ingredients[] {
-            new Ingredients(110, 135, "Raw Eggs"),
-            new Ingredients(190, 135, "Raw Bacon"),
-            new Ingredients(270, 135, "Frozen Waffles"),
-            new Ingredients(320, 195, "Pancake Mix"),
-            new Ingredients(320, 255, "Cooking Oil"),
-            new Ingredients(320, 325, "Butter"),
+            new Ingredients(110, 135, "Raw Eggs", this),
+            new Ingredients(190, 135, "Raw Bacon", this),
+            new Ingredients(270, 135, "Frozen Waffles", this),
+            new Ingredients(320, 195, "Pancake Mix", this),
+            new Ingredients(320, 255, "Cooking Oil", this),
+            new Ingredients(320, 325, "Butter", this),
         };
         cooks = new Cookers[] {
-            new Cookers(70, 180, "Pan"),
-            new Cookers(70, 250, "Toaster")
+            new Cookers(70, 180, "Pan", this, "/pan.png"),
+            new Cookers(70, 250, "Toaster", this, "/toaster.png")
         };
         plates = new Plates[] {
             new Plates(450, 180),
@@ -76,10 +73,6 @@ public class Main extends GameApp {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
         trash = new Trashcan(30, 320);
-
-        var panSprite = loadImage("/pan.png");
-        panImage = imageRegion(panSprite, 0, 0, 60, 60);
-
         showGame();
     }
 
@@ -186,9 +179,6 @@ public class Main extends GameApp {
         for (Plates i: plates){
             i.drawPlates(this);
         }
-
-        image(panImage, 10, 160);
-
         trash.drawTrash(this);
           
         textSize(18);
