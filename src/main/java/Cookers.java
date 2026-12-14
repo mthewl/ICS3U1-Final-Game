@@ -5,6 +5,7 @@ import zero.ImageRegion;
 public class Cookers {
     private double x;
     private double y;
+
     private String type;
 
     private ImageRegion image;

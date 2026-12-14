@@ -46,15 +46,15 @@ public class Main extends GameApp {
     }
 
     public void restart(){
-        player = new Player(50, 40);
+        player = new Player(100, 250);
         table = new Table(450, 160, 100, 200);
         items = new Ingredients[] {
-            new Ingredients(110, 135, "Raw Eggs", this),
-            new Ingredients(190, 135, "Raw Bacon", this),
-            new Ingredients(270, 135, "Frozen Waffles", this),
-            new Ingredients(320, 195, "Pancake Mix", this),
-            new Ingredients(320, 255, "Cooking Oil", this),
-            new Ingredients(320, 325, "Butter", this),
+            new Ingredients(110, 135, "Raw Eggs", this, "/egg.png", 20, 25),
+            new Ingredients(190, 135, "Raw Bacon", this, "/bacon.png", 20, 30),
+            new Ingredients(270, 135, "Frozen Waffles", this, "/bacon.png", 0, 0),
+            new Ingredients(320, 195, "Pancake Mix", this, "/bacon.png", 0, 0),
+            new Ingredients(320, 255, "Cooking Oil", this, "/bacon.png", 0, 0),
+            new Ingredients(320, 325, "Butter", this, "/bacon.png", 0, 0),
         };
         cooks = new Cookers[] {
             new Cookers(70, 180, "Pan", this, "/pan.png"),
