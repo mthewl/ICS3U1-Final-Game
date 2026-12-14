@@ -6,6 +6,8 @@ import zero.ui.Label;
 import zero.ui.Row;
 import zero.Key;
 
+import java.util.ArrayList;
+
 public class Main extends GameApp {
     private Player player;
     private Table table;
@@ -193,24 +195,35 @@ public class Main extends GameApp {
         } else if (breakfastToCook[breakfastItemId] == 4){
             dishName = "Waffles";
         }
-        text("Next Dish to Make: " + dishName, 20, 30);
-        textSize(15);
-        if (breakfastToCook[breakfastItemId] == 1){
-            ingredients = "Raw Bacon, Cooking Oil\nInstructions: Cook in Pan";
-        } else if (breakfastToCook[breakfastItemId] == 2){
-            ingredients = "Raw Eggs, Butter\nInstructions: Cook in Pan";
-        } else if (breakfastToCook[breakfastItemId] == 3){
-            ingredients = "Pancake Mix, Cooking Oil\nInstructions: Cook in Pan";
-        } else if (breakfastToCook[breakfastItemId] == 4){
-            ingredients = "Frozen Waffles\nInstructions: Toast in Toaster";
+
+        if (breakfastItemId >= 6){
+            dishName = "You Win";
         }
-        text("Ingredients: " + ingredients, 20, 50);
-        if (inventory[1].equals("")){
-            text("Inventory " + itemCount + "/2 : " + inventory[0], 20, 460);
+
+        if (currentDish.equals("")){
+            text("Next Dish to Make: " + dishName, 10, 30);
+            textSize(15);
+            if (breakfastToCook[breakfastItemId] == 1){
+                ingredients = "Raw Bacon, Cooking Oil\nInstructions: Cook in Pan";
+            } else if (breakfastToCook[breakfastItemId] == 2){
+                ingredients = "Raw Eggs, Butter\nInstructions: Cook in Pan";
+            } else if (breakfastToCook[breakfastItemId] == 3){
+                ingredients = "Pancake Mix, Cooking Oil\nInstructions: Cook in Pan";
+            } else if (breakfastToCook[breakfastItemId] == 4){
+                ingredients = "Frozen Waffles\nInstructions: Toast in Toaster";
+            }
+            text("Ingredients: " + ingredients, 10, 50);
         } else {
-            text("Inventory " + itemCount + "/2 : " + inventory[0] + ", " + inventory[1], 20, 460);
+            text("Serve the Dish to an Empty Plate!", 10, 30);
         }
-         text("Current Dish: " + currentDish, 20, 475);
+
+        textSize(15);
+        text("Current Dish: " + currentDish, 10, 475);
+            if (inventory[1].equals("")){
+                text("Inventory " + itemCount + "/2 : " + inventory[0], 10, 460);
+            } else {
+                text("Inventory " + itemCount + "/2 : " + inventory[0] + ", " + inventory[1], 10, 460);
+        }
     }
 
     public static void main(String[] args) { launch(args); }
