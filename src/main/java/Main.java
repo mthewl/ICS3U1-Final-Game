@@ -20,7 +20,7 @@ public class Main extends GameApp {
 
     private int[] breakfastToCook = new int[7];
     private int breakfastItemId = 0;
-    private String[] inventory = {"",""}; 
+    private ArrayList<String> inventory = new ArrayList<String>(); 
     private int itemCount = 0;
     private String currentDish = "";
     private int dishesCooked = 0;
@@ -95,10 +95,10 @@ public class Main extends GameApp {
         positionY = verticalSpeed * playerGlide;
 
         player.update(positionX, positionY, seconds, width(), height());
-        if ((itemCount < 2) && (currentDish.equals(""))){
+        if ((inventory.size() < 2) && (currentDish.equals(""))){
             for (Ingredients i: items)
             if ((i.touches(player)) && (keyPressed(Key.SPACE))){
-                inventory[itemCount] = i.getType();
+                inventory.add(i.getType());
                 itemCount++;
             }
         }
@@ -121,7 +121,7 @@ public class Main extends GameApp {
             }
         }
         if (cooks[1].touches(player) && keyPressed(Key.SPACE)){//toaster
-            if (inventory[0].equals("Frozen Waffles") && inventory[1].equals("")){
+            if (inventory.get(0).equals("Frozen Waffles") && (inventory.size() < 2)){
                 resetInventory();
                 currentDish = "Waffles";
             }
@@ -140,14 +140,13 @@ public class Main extends GameApp {
     }
 
     public void resetInventory(){
-        inventory[0] = "";
-        inventory[1] = "";
+        inventory.clear();
         itemCount = 0;
     }
 
-    public boolean hasItem(String[] itemList, String check){
-        for (int i = 0; i < itemList.length; i++) {
-            if (itemList[i].equals(check))
+    public boolean hasItem(ArrayList<String> itemList, String check){
+        for (int i = 0; i < itemList.size(); i++) {
+            if (itemList.get(i).equals(check))
             {
                 return true;
             }
@@ -219,10 +218,14 @@ public class Main extends GameApp {
 
         textSize(15);
         text("Current Dish: " + currentDish, 10, 475);
-            if (inventory[1].equals("")){
-                text("Inventory " + itemCount + "/2 : " + inventory[0], 10, 460);
+        if ((inventory.size() > 1)){
+            text("Inventory " + itemCount + "/2 : " + inventory.get(0) + ", " + inventory.get(1), 10, 460);
+        } else {
+            if (inventory.size() > 0){
+                text("Inventory " + itemCount + "/2 : " + inventory.get(0), 10, 460);
             } else {
-                text("Inventory " + itemCount + "/2 : " + inventory[0] + ", " + inventory[1], 10, 460);
+                text("Inventory " + itemCount + "/2 : ", 10, 460);
+            }
         }
     }
 
