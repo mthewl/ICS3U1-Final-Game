@@ -7,6 +7,7 @@ import zero.ui.Row;
 import zero.Key;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Main extends GameApp {
     private Player player;
@@ -15,6 +16,11 @@ public class Main extends GameApp {
     private final double playerGlide = 0.9;
     private double horizontalSpeed = 0;
     private double verticalSpeed = 0;
+
+    Random random = new Random();
+
+    private int initialTime = 4000;
+    private int timerRate = 1;
 
     private Label nextDish;
 
@@ -29,6 +35,7 @@ public class Main extends GameApp {
     private Cookers[] cooks;
     private Plates[] plates;
     private Trashcan trash;
+    private Timer timer;
 
     private String dishName = "";
 
@@ -75,6 +82,8 @@ public class Main extends GameApp {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
         trash = new Trashcan(30, 320);
+        timer = new Timer(75, 290, initialTime);
+        
         showGame();
     }
 
@@ -137,6 +146,12 @@ public class Main extends GameApp {
                 }
             }
         }
+
+        timer.changeTime(timerRate, seconds);
+
+        if (random.nextInt(100) == 5){
+            timerRate = 800;
+        }
     }
 
     public void resetInventory(){
@@ -181,7 +196,7 @@ public class Main extends GameApp {
             i.drawPlates(this);
         }
         trash.drawTrash(this);
-          
+        timer.drawTimer(this);  
         textSize(18);
         fill(Color.rgb(255, 255, 255));
 
@@ -231,6 +246,7 @@ public class Main extends GameApp {
                 text("Inventory " + itemCount + "/2 : ", 10, 460);
             }
         }
+        text("Time until Sunrise: " + timer.getTime(), 300, 30);
     }
 
     public static void main(String[] args) { launch(args); }
