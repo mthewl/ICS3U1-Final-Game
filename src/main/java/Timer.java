@@ -5,9 +5,9 @@ public class Timer {
     private double x;
     private double y;
 
-    private int timer;
+    private double timer;
 
-    public Timer(double x, double y, int time){
+    public Timer(double x, double y, double time){
         this.x = x;
         this.y = y;
         timer = time;
@@ -17,11 +17,11 @@ public class Timer {
         timer = time;
     }
 
-    public int getTime(){
+    public double getTime(){
         return timer;
     }
 
-    public void changeTime(int decrement, double seconds){
+    public void changeTime(double decrement, double seconds){
         timer -= decrement * seconds;
     }
 

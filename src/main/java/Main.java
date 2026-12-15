@@ -19,8 +19,8 @@ public class Main extends GameApp {
 
     Random random = new Random();
 
-    private int initialTime = 4000;
-    private int timerRate = 1;
+    private double initialTime = 4000;
+    private double timerRate = 1;
 
     private Label nextDish;
 
@@ -149,7 +149,7 @@ public class Main extends GameApp {
 
         timer.changeTime(timerRate, seconds);
 
-        if (random.nextInt(100) == 5){
+        if (random.nextInt(100) == 1){
             timerRate = 800;
         }
     }
@@ -246,7 +246,7 @@ public class Main extends GameApp {
                 text("Inventory " + itemCount + "/2 : ", 10, 460);
             }
         }
-        text("Time until Sunrise: " + timer.getTime(), 300, 30);
+        text("Time until Sunrise: " + (int)(timer.getTime()), 300, 30);
     }
 
     public static void main(String[] args) { launch(args); }
