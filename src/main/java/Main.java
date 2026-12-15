@@ -213,7 +213,11 @@ public class Main extends GameApp {
             }
             text("Ingredients: " + ingredients, 10, 50);
         } else {
-            text("Serve the Dish to an Empty Plate!", 10, 30);
+            if (currentDish.equals(dishName)){
+                text("Serve the Dish to an Empty Plate!", 10, 30);
+            } else {
+                text("Wrong dish... Please discard the meal...", 10, 30);
+            }
         }
 
         textSize(15);
