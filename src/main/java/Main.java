@@ -121,7 +121,7 @@ public class Main extends GameApp {
             }
         }
         if (cooks[1].touches(player) && keyPressed(Key.SPACE)){//toaster
-            if (inventory.get(0).equals("Frozen Waffles") && (inventory.size() < 2)){
+            if ((inventory.size() > 0) && inventory.get(0).equals("Frozen Waffles") && (inventory.size() < 2)){
                 resetInventory();
                 currentDish = "Waffles";
             }
