@@ -20,7 +20,7 @@ public class Main extends GameApp {
     Random random = new Random();
 
     private double initialTime = 4000;
-    private double timerRate = 1;
+    private double timerRate = 2;
 
     private Label nextDish;
 
@@ -149,8 +149,8 @@ public class Main extends GameApp {
 
         timer.changeTime(timerRate, seconds);
 
-        if (random.nextInt(100) == 1){
-            timerRate = 800;
+        if ((random.nextInt(100) == 1) && (timer.getTime() < initialTime - 15)){
+            timerRate = 300;
         }
     }
 
@@ -246,7 +246,11 @@ public class Main extends GameApp {
                 text("Inventory " + itemCount + "/2 : ", 10, 460);
             }
         }
-        text("Time until Sunrise: " + (int)(timer.getTime()), 300, 30);
+        text("Time until Sunrise: ", 300, 30);
+        fill(Color.rgb(151, 17, 17));
+        rect(425, 19, 200, 12);
+        fill(Color.rgb(255, 214, 66));
+        rect(425, 19, (int)(200 * (timer.getTime() / initialTime)), 12);
     }
 
     public static void main(String[] args) { launch(args); }
