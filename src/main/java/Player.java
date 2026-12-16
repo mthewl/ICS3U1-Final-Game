@@ -39,6 +39,8 @@ public class Player {
         collisionRect(450, 550, 160, 360, lastX, lastY);
         collisionRect(324, 380, 0, 378, lastX, lastY);
         collisionRect(0, 380, 0, 152, lastX, lastY);
+        collisionRect(0, 54, 0, 310, lastX, lastY);
+        collisionRect(0, 640, 0, 98, lastX, lastY);
         
         lastX = x;
         lastY = y;
@@ -47,6 +49,8 @@ public class Player {
         collisionRect(450, 550, 160, 360, lastX, lastY);
         collisionRect(324, 380, 0, 378, lastX, lastY);
         collisionRect(0, 380, 0, 152, lastX, lastY);
+        collisionRect(0, 54, 0, 310, lastX, lastY);
+        collisionRect(0, 640, 0, 98, lastX, lastY);
 
 
         x = Math.max(0, Math.min(x, canvasWidth - size));

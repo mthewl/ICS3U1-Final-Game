@@ -83,7 +83,7 @@ public class Main extends GameApp {
         }
         trash = new Trashcan(30, 320);
         timer = new Timer(75, 290, initialTime);
-        
+        timerRate = 2;
         showGame();
     }
 
