@@ -19,7 +19,7 @@ public class Main extends GameApp {
 
     Random random = new Random();
 
-    private double initialTime = 4000;
+    private double initialTime = 4500;
     private double timerRate = 2;
 
     private Label nextDish;
@@ -98,10 +98,12 @@ public class Main extends GameApp {
         if (keyDown(Key.UP)) {verticalSpeed = -1 * playerSpeed;}
         if (keyDown(Key.DOWN)) {verticalSpeed = playerSpeed;}
 
-        horizontalSpeed = horizontalSpeed * playerGlide;
-        verticalSpeed = verticalSpeed * playerGlide;
-        positionX = horizontalSpeed * playerGlide;
-        positionY = verticalSpeed * playerGlide;
+        if (timer.getTime() > 0){
+            horizontalSpeed = horizontalSpeed * playerGlide;
+            verticalSpeed = verticalSpeed * playerGlide;
+            positionX = horizontalSpeed * playerGlide;
+            positionY = verticalSpeed * playerGlide;
+        }
 
         player.update(positionX, positionY, seconds, width(), height());
         if ((inventory.size() < 2) && (currentDish.equals(""))){
@@ -136,6 +138,10 @@ public class Main extends GameApp {
             }
         }
 
+        if (timer.touches(player) && keyPressed(Key.SPACE) && (timerRate != 2)){
+            timerRate = 2;
+        }
+
         if (!(currentDish.equals(""))){
             for (Plates i: plates){
                 if ((i.touches(player)) && (keyPressed(Key.SPACE)) && !(i.getOccupied()) && (currentDish.equals(dishName))){
@@ -149,7 +155,7 @@ public class Main extends GameApp {
 
         timer.changeTime(timerRate, seconds);
 
-        if ((random.nextInt(100) == 1) && (timer.getTime() < initialTime - 15)){
+        if ((random.nextInt(200) == 1) && (timer.getTime() < initialTime - 15) && (timerRate == 2)){
             timerRate = 300;
         }
     }
@@ -214,6 +220,10 @@ public class Main extends GameApp {
             dishName = "You Win";
         }
 
+        if (timer.getTime() <= 0) {
+            dishName = "You Lose";
+        }
+
         if (currentDish.equals("")){
             text("Next Dish to Make: " + dishName, 10, 30);
             textSize(15);
@@ -249,7 +259,11 @@ public class Main extends GameApp {
         text("Time until Sunrise: ", 300, 30);
         fill(Color.rgb(151, 17, 17));
         rect(425, 19, 200, 12);
-        fill(Color.rgb(255, 214, 66));
+        if (timerRate != 2) {
+            fill(Color.rgb(255, 120, 66));
+        } else {
+            fill(Color.rgb(255, 214, 66));
+        }
         rect(425, 19, (int)(200 * (timer.getTime() / initialTime)), 12);
     }
 
