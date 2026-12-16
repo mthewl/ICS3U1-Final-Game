@@ -25,6 +25,6 @@ public class Cookers {
     public void drawCook(GameApp app){
         app.fill(Color.rgb(81, 255, 75));
         app.rect(x, y, 20, 20);
-        app.image(image, x - 60, y - 20);
+        app.image(image, x - 50, y - 20);
     }
 }

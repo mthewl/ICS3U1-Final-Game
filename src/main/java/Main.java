@@ -58,16 +58,16 @@ public class Main extends GameApp {
         player = new Player(100, 250);
         table = new Table(450, 160, 100, 200);
         items = new Ingredients[] {
-            new Ingredients(110, 135, "Raw Eggs", this, "/egg.png", 20, 25),
-            new Ingredients(190, 135, "Raw Bacon", this, "/bacon.png", 20, 30),
+            new Ingredients(110, 135, "Raw Eggs", this, "/egg.png", 20, 35),
+            new Ingredients(190, 135, "Raw Bacon", this, "/bacon.png", 20, 38),
             new Ingredients(270, 135, "Frozen Waffles", this, "/bacon.png", 0, 0),
             new Ingredients(320, 195, "Pancake Mix", this, "/bacon.png", 0, 0),
             new Ingredients(320, 255, "Cooking Oil", this, "/bacon.png", 0, 0),
             new Ingredients(320, 325, "Butter", this, "/bacon.png", 0, 0),
         };
         cooks = new Cookers[] {
-            new Cookers(70, 180, "Pan", this, "/pan.png"),
-            new Cookers(70, 250, "Toaster", this, "/toaster.png")
+            new Cookers(50, 180, "Pan", this, "/pan.png"),
+            new Cookers(50, 250, "Toaster", this, "/toaster.png")
         };
         plates = new Plates[] {
             new Plates(450, 180),
@@ -179,6 +179,11 @@ public class Main extends GameApp {
     {
         String ingredients = "";
         background(Color.rgb(0, 0, 0));
+
+        fill(Color.rgb(183, 152, 106));
+        rect(324, 98, 55, 279);
+        rect(0, 98, 370, 55);
+        rect(0, 98, 55, 210);
 
         if (player.getPosition()[1] > 160) {
             table.drawTable(this);

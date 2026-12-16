@@ -37,16 +37,22 @@ public class Player {
         
         x += horizontal * speed * seconds;
         collisionRect(450, 550, 160, 360, lastX, lastY);
+        collisionRect(324, 380, 0, 378, lastX, lastY);
+        collisionRect(0, 380, 0, 152, lastX, lastY);
         
         lastX = x;
         lastY = y;
 
         y += vertical * speed * seconds;
         collisionRect(450, 550, 160, 360, lastX, lastY);
+        collisionRect(324, 380, 0, 378, lastX, lastY);
+        collisionRect(0, 380, 0, 152, lastX, lastY);
 
 
         x = Math.max(0, Math.min(x, canvasWidth - size));
         y = Math.max(0, Math.min(y, canvasHeight - size));
+
+        System.out.println(x + " " + y);
     }
     
     public boolean touches(double otherX, double otherY, double otherSize){
