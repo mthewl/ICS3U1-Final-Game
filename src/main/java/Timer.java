@@ -9,8 +9,9 @@ public class Timer {
     private double timer;
     private ImageRegion image;
 
-    public Timer(double x, double y, double time){
-
+    public Timer(double x, double y, double time, GameApp app){
+        var ingredientsSprite = app.loadImage("/clock.png");
+        image = app.imageRegion(ingredientsSprite, 0, 0, 60, 60);
         this.x = x;
         this.y = y;
         timer = time;
@@ -29,11 +30,12 @@ public class Timer {
     }
 
     public boolean touches(Player player){
-        return (player.touches(x, y, 20));
+        return (player.touches(x, y, 25));
     }
 
     public void drawTimer(GameApp app){
-        app.fill(Color.rgb(90, 103, 239));
-        app.rect(x, y, 20, 20);
+        //app.fill(Color.rgb(90, 103, 239));
+        //app.rect(x, y, 20, 20);
+        app.image(image, x - 40, y - 25);
     }
 }

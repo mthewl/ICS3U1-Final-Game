@@ -40,6 +40,7 @@ public class Player {
         collisionRect(324, 380, 0, 378, lastX, lastY);
         collisionRect(0, 380, 0, 152, lastX, lastY);
         collisionRect(0, 54, 0, 310, lastX, lastY);
+        collisionRect(0, 42, 0, 345, lastX, lastY);
         collisionRect(0, 640, 0, 98, lastX, lastY);
         
         lastX = x;
@@ -50,6 +51,7 @@ public class Player {
         collisionRect(324, 380, 0, 378, lastX, lastY);
         collisionRect(0, 380, 0, 152, lastX, lastY);
         collisionRect(0, 54, 0, 310, lastX, lastY);
+        collisionRect(0, 42, 0, 345, lastX, lastY);
         collisionRect(0, 640, 0, 98, lastX, lastY);
 
 

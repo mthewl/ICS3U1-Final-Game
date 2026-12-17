@@ -23,7 +23,7 @@ public class Ingredients {
     }
 
     public boolean touches(Player player){
-        return (player.touches(x, y, 20));
+        return (player.touches(x, y, 25));
     }
 
     public String getType(){

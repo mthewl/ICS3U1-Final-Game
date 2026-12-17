@@ -37,6 +37,7 @@ public class Main extends GameApp {
     private Trashcan trash;
     private Timer timer;
 
+
     private String dishName = "";
 
     @Override public void settings(){ 
@@ -60,14 +61,14 @@ public class Main extends GameApp {
         items = new Ingredients[] {
             new Ingredients(110, 135, "Raw Eggs", this, "/egg.png", 20, 35),
             new Ingredients(190, 135, "Raw Bacon", this, "/bacon.png", 20, 38),
-            new Ingredients(270, 135, "Frozen Waffles", this, "/waffles.png", 20, 55),
+            new Ingredients(270, 135, "Frozen Waffles", this, "/waffles.png", 20, 40),
             new Ingredients(320, 195, "Pancake Mix", this, "/pancakemix.png", 10, 35),
             new Ingredients(320, 255, "Cooking Oil", this, "/oil.png", 10, 35),
             new Ingredients(320, 325, "Butter", this, "/butter.png", 10, 35),
         };
         cooks = new Cookers[] {
-            new Cookers(50, 170, "Pan", this, "/pan.png"),
-            new Cookers(50, 240, "Toaster", this, "/toaster.png")
+            new Cookers(50, 165, "Pan", this, "/pan.png"),
+            new Cookers(50, 230, "Toaster", this, "/toaster.png")
         };
         plates = new Plates[] {
             new Plates(450, 180),
@@ -81,8 +82,8 @@ public class Main extends GameApp {
         {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
-        trash = new Trashcan(30, 320);
-        timer = new Timer(50, 285, initialTime);
+        trash = new Trashcan(30, 320, this);
+        timer = new Timer(50, 285, initialTime, this);
         timerRate = 2;
         showGame();
     }
@@ -180,10 +181,18 @@ public class Main extends GameApp {
         String ingredients = "";
         background(Color.rgb(0, 0, 0));
 
+        fill(Color.rgb(121, 99, 67));
+        rect(324, 118, 55, 279);
+        rect(0, 118, 370, 55);
+        rect(0, 118, 55, 210);
+
+
         fill(Color.rgb(183, 152, 106));
         rect(324, 98, 55, 279);
         rect(0, 98, 370, 55);
         rect(0, 98, 55, 210);
+
+        trash.drawTrash(this);
 
         if (player.getPosition()[1] > 160) {
             table.drawTable(this);
@@ -206,7 +215,6 @@ public class Main extends GameApp {
         for (Plates i: plates){
             i.drawPlates(this);
         }
-        trash.drawTrash(this);
         timer.drawTimer(this);  
         textSize(18);
         fill(Color.rgb(255, 255, 255));
