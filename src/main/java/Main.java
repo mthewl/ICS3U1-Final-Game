@@ -19,7 +19,7 @@ public class Main extends GameApp {
 
     Random random = new Random();
 
-    private double initialTime = 4500;
+    private double initialTime = 4750;
     private double timerRate = 2;
 
     private Label nextDish;
@@ -141,6 +141,7 @@ public class Main extends GameApp {
 
         if (timer.touches(player) && keyPressed(Key.SPACE) && (timerRate != 2)){
             timerRate = 2;
+            timer.setCooldown();
         }
 
         if (!(currentDish.equals(""))){
@@ -156,8 +157,8 @@ public class Main extends GameApp {
 
         timer.changeTime(timerRate, seconds);
 
-        if ((random.nextInt(200) == 1) && (timer.getTime() < initialTime - 15) && (timerRate == 2)){
-            timerRate = 300;
+        if ((random.nextInt(200) == 1) && (timer.getTime() < initialTime - 15) && (timerRate == 2) && (timer.canChangeRate())){
+            timerRate = 250;
         }
     }
 

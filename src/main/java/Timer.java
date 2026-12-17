@@ -8,6 +8,7 @@ public class Timer {
 
     private double timer;
     private ImageRegion image;
+    private double timerCooldown = 10;
 
     public Timer(double x, double y, double time, GameApp app){
         var ingredientsSprite = app.loadImage("/clock.png");
@@ -27,10 +28,21 @@ public class Timer {
 
     public void changeTime(double decrement, double seconds){
         timer -= decrement * seconds;
+        if (!canChangeRate()){
+            timerCooldown -= decrement * seconds;
+        }
+    }
+
+    public boolean canChangeRate(){
+        return timerCooldown <= 0;
     }
 
     public boolean touches(Player player){
         return (player.touches(x, y, 25));
+    }
+
+    public void setCooldown(){
+        timerCooldown = 10;
     }
 
     public void drawTimer(GameApp app){
