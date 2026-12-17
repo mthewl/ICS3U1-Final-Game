@@ -66,8 +66,8 @@ public class Main extends GameApp {
             new Ingredients(320, 325, "Butter", this, "/butter.png", 10, 35),
         };
         cooks = new Cookers[] {
-            new Cookers(50, 180, "Pan", this, "/pan.png"),
-            new Cookers(50, 250, "Toaster", this, "/toaster.png")
+            new Cookers(50, 170, "Pan", this, "/pan.png"),
+            new Cookers(50, 240, "Toaster", this, "/toaster.png")
         };
         plates = new Plates[] {
             new Plates(450, 180),
@@ -82,7 +82,7 @@ public class Main extends GameApp {
             breakfastToCook[i] = (int)(Math.random() * 4) + 1;
         }
         trash = new Trashcan(30, 320);
-        timer = new Timer(75, 290, initialTime);
+        timer = new Timer(50, 285, initialTime);
         timerRate = 2;
         showGame();
     }
