@@ -31,8 +31,8 @@ public class Ingredients {
     }
 
     public void drawIngredient(GameApp app){
-        app.fill(Color.rgb(255, 0, 0));
-        app.rect(x, y, 20, 20);
+        //app.fill(Color.rgb(255, 0, 0));
+        //app.rect(x, y, 20, 20);
         app.image(image, x - imageX, y - imageY);
     }
 }

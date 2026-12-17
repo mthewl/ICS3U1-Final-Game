@@ -60,10 +60,10 @@ public class Main extends GameApp {
         items = new Ingredients[] {
             new Ingredients(110, 135, "Raw Eggs", this, "/egg.png", 20, 35),
             new Ingredients(190, 135, "Raw Bacon", this, "/bacon.png", 20, 38),
-            new Ingredients(270, 135, "Frozen Waffles", this, "/bacon.png", 0, 0),
-            new Ingredients(320, 195, "Pancake Mix", this, "/bacon.png", 0, 0),
-            new Ingredients(320, 255, "Cooking Oil", this, "/bacon.png", 0, 0),
-            new Ingredients(320, 325, "Butter", this, "/bacon.png", 0, 0),
+            new Ingredients(270, 135, "Frozen Waffles", this, "/waffles.png", 20, 55),
+            new Ingredients(320, 195, "Pancake Mix", this, "/pancakemix.png", 10, 35),
+            new Ingredients(320, 255, "Cooking Oil", this, "/oil.png", 10, 35),
+            new Ingredients(320, 325, "Butter", this, "/butter.png", 10, 35),
         };
         cooks = new Cookers[] {
             new Cookers(50, 180, "Pan", this, "/pan.png"),

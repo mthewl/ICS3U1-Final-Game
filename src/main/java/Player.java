@@ -55,8 +55,6 @@ public class Player {
 
         x = Math.max(0, Math.min(x, canvasWidth - size));
         y = Math.max(0, Math.min(y, canvasHeight - size));
-
-        System.out.println(x + " " + y);
     }
     
     public boolean touches(double otherX, double otherY, double otherSize){
