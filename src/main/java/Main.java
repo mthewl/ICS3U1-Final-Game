@@ -17,6 +17,9 @@ public class Main extends GameApp {
     private double horizontalSpeed = 0;
     private double verticalSpeed = 0;
 
+    private boolean play = false;
+    private Button navigation;
+
     Random random = new Random();
 
     private double initialTime = 4750;
@@ -52,7 +55,14 @@ public class Main extends GameApp {
         resetButton.onClick(() -> restart());
         controls(new Row(12, resetButton));
         nextDish = new Label("");
+        navigation = new Button("PLAY");
+        navigation.onClick(this::switchScreen);
+        controls(navigation);
         restart();
+    }
+
+    private void switchScreen() {
+        play = !play;
     }
 
     public void restart(){
@@ -90,6 +100,7 @@ public class Main extends GameApp {
 
     @Override public void update(double seconds)
     {
+        if (!play) return;
         double positionX = 0;
         double positionY = 0;
 
@@ -179,106 +190,111 @@ public class Main extends GameApp {
 
     @Override public void draw()
     {
-        String ingredients = "";
-        background(Color.rgb(0, 0, 0));
+        if (play){
+            String ingredients = "";
+            background(Color.rgb(0, 0, 0));
 
-        fill(Color.rgb(121, 99, 67));
-        rect(324, 118, 55, 279);
-        rect(0, 118, 370, 55);
-        rect(0, 118, 55, 210);
+            fill(Color.rgb(121, 99, 67));
+            rect(324, 118, 55, 279);
+            rect(0, 118, 370, 55);
+            rect(0, 118, 55, 210);
 
 
-        fill(Color.rgb(183, 152, 106));
-        rect(324, 98, 55, 279);
-        rect(0, 98, 370, 55);
-        rect(0, 98, 55, 210);
+            fill(Color.rgb(183, 152, 106));
+            rect(324, 98, 55, 279);
+            rect(0, 98, 370, 55);
+            rect(0, 98, 55, 210);
 
-        trash.drawTrash(this);
+            trash.drawTrash(this);
 
-        if (player.getPosition()[1] > 160) {
-            table.drawTable(this);
-        }
+            if (player.getPosition()[1] > 160) {
+                table.drawTable(this);
+            }
 
-        player.drawPlayer(this);
+            player.drawPlayer(this);
 
-        if (player.getPosition()[1] < 160 + table.getHeight()) {
-            table.drawTable(this);
-        }
+            if (player.getPosition()[1] < 160 + table.getHeight()) {
+                table.drawTable(this);
+            }
 
-        for (Ingredients i: items){
-            i.drawIngredient(this);
-        }
+            for (Ingredients i: items){
+                i.drawIngredient(this);
+            }
 
-        for (Cookers i: cooks){
-            i.drawCook(this);
-        }
+            for (Cookers i: cooks){
+                i.drawCook(this);
+            }
 
-        for (Plates i: plates){
-            i.drawPlates(this);
-        }
-        timer.drawTimer(this);  
-        textSize(18);
-        fill(Color.rgb(255, 255, 255));
+            for (Plates i: plates){
+                i.drawPlates(this);
+            }
+            timer.drawTimer(this);  
+            textSize(18);
+            fill(Color.rgb(255, 255, 255));
 
-        if (breakfastToCook[breakfastItemId] == 1){
-            dishName = "Bacon";
-        } else if (breakfastToCook[breakfastItemId] == 2){
-            dishName = "Eggs";
-        } else if (breakfastToCook[breakfastItemId] == 3){
-            dishName = "Pancakes";
-        } else if (breakfastToCook[breakfastItemId] == 4){
-            dishName = "Waffles";
-        }
-
-        if (breakfastItemId >= 6){
-            dishName = "You Win";
-        }
-
-        if (timer.getTime() <= 0) {
-            dishName = "You Lose";
-        }
-
-        if (currentDish.equals("")){
-            text("Next Dish to Make: " + dishName, 10, 30);
-            textSize(15);
             if (breakfastToCook[breakfastItemId] == 1){
-                ingredients = "Raw Bacon, Cooking Oil\nInstructions: Cook in Pan";
+                dishName = "Bacon";
             } else if (breakfastToCook[breakfastItemId] == 2){
-                ingredients = "Raw Eggs, Butter\nInstructions: Cook in Pan";
+                dishName = "Eggs";
             } else if (breakfastToCook[breakfastItemId] == 3){
-                ingredients = "Pancake Mix, Cooking Oil\nInstructions: Cook in Pan";
+                dishName = "Pancakes";
             } else if (breakfastToCook[breakfastItemId] == 4){
-                ingredients = "Frozen Waffles\nInstructions: Toast in Toaster";
+                dishName = "Waffles";
             }
-            text("Ingredients: " + ingredients, 10, 50);
-        } else {
-            if (currentDish.equals(dishName)){
-                text("Serve the Dish to an Empty Plate!", 10, 30);
-            } else {
-                text("Wrong dish... Please discard the meal...", 10, 30);
-            }
-        }
 
-        textSize(15);
-        text("Current Dish: " + currentDish, 10, 475);
-        if ((inventory.size() > 1)){
-            text("Inventory " + itemCount + "/2 : " + inventory.get(0) + ", " + inventory.get(1), 10, 460);
-        } else {
-            if (inventory.size() > 0){
-                text("Inventory " + itemCount + "/2 : " + inventory.get(0), 10, 460);
-            } else {
-                text("Inventory " + itemCount + "/2 : ", 10, 460);
+            if (breakfastItemId >= 6){
+                dishName = "You Win";
             }
-        }
-        text("Time until Sunrise: ", 300, 30);
-        fill(Color.rgb(151, 17, 17));
-        rect(425, 19, 200, 12);
-        if (timerRate != 2) {
-            fill(Color.rgb(255, 120, 66));
+
+            if (timer.getTime() <= 0) {
+                dishName = "You Lose";
+            }
+
+            if (currentDish.equals("")){
+                text("Next Dish to Make: " + dishName, 10, 30);
+                textSize(15);
+                if (breakfastToCook[breakfastItemId] == 1){
+                    ingredients = "Raw Bacon, Cooking Oil\nInstructions: Cook in Pan";
+                } else if (breakfastToCook[breakfastItemId] == 2){
+                    ingredients = "Raw Eggs, Butter\nInstructions: Cook in Pan";
+                } else if (breakfastToCook[breakfastItemId] == 3){
+                    ingredients = "Pancake Mix, Cooking Oil\nInstructions: Cook in Pan";
+                } else if (breakfastToCook[breakfastItemId] == 4){
+                    ingredients = "Frozen Waffles\nInstructions: Toast in Toaster";
+                }
+                text("Ingredients: " + ingredients, 10, 50);
+            } else {
+                if (currentDish.equals(dishName)){
+                    text("Serve the Dish to an Empty Plate!", 10, 30);
+                } else {
+                    text("Wrong dish... Please discard the meal...", 10, 30);
+                }
+            }
+
+            textSize(15);
+            text("Current Dish: " + currentDish, 10, 475);
+            if ((inventory.size() > 1)){
+                text("Inventory " + itemCount + "/2 : " + inventory.get(0) + ", " + inventory.get(1), 10, 460);
+            } else {
+                if (inventory.size() > 0){
+                    text("Inventory " + itemCount + "/2 : " + inventory.get(0), 10, 460);
+                } else {
+                    text("Inventory " + itemCount + "/2 : ", 10, 460);
+                }
+            }
+            text("Time until Sunrise: ", 300, 30);
+            fill(Color.rgb(151, 17, 17));
+            rect(425, 19, 200, 12);
+            if (timerRate != 2) {
+                fill(Color.rgb(255, 120, 66));
+            } else {
+                fill(Color.rgb(255, 214, 66));
+            }
+            rect(425, 19, (int)(200 * (timer.getTime() / initialTime)), 12);
         } else {
-            fill(Color.rgb(255, 214, 66));
+            textSize(31);
+            text("Press PLAY to Play", 10, 30);
         }
-        rect(425, 19, (int)(200 * (timer.getTime() / initialTime)), 12);
     }
 
     public static void main(String[] args) { launch(args); }
